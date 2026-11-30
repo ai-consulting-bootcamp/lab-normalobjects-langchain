@@ -1,7 +1,5 @@
 # Chaos agent: tools, lore, questionable judgment
 
-**Track:** Module 3 — RAG, LangChain, agents · **When:** Week 4, Day 3 · **Status:** Required
-
 This repository contains everything you need for this lab.
 
 ## Files
