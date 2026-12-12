@@ -22,6 +22,9 @@ if not os.getenv("OPENAI_API_KEY"):
 # Initialize the LLM. temperature=0.7 keeps answers creative without making them random.
 llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.7)
 
+if __name__ == "__main__":
+    print("Setup OK: imports loaded and LLM initialized ->", llm.model_name)
+
 
 # ---------------------------------------------------------------------------
 # %% STEP 2: Creative tools. The agent picks them freely, based only on their docstrings.
