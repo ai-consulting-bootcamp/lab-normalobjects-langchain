@@ -1,0 +1,171 @@
+/Users/cnuchoa/Desktop/AI Consulting/lab-normalobjects-langchain/normalobjects_langchain.py:427: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+Setup OK: imports loaded and LLM initialized -> gpt-4o-mini
+
+--- Demogorgon #1 ---
+The Demogorgon makes a sound that might be agreement. It suggests that the problem might be temporal - things work differently in the Upside Down's time.
+
+--- Demogorgon #2 ---
+The Demogorgon appears to be eating something. It doesn't seem to understand the concept of 'Why does the portal close?' - maybe consistency isn't a priority there?
+
+--- Demogorgon #3 ---
+The Demogorgon makes a sound that might be agreement. It suggests that the problem might be temporal - things work differently in the Upside Down's time.
+
+--- Records: match ---
+Records show portals have opened on various dates with no clear pattern. Weather, electromagnetic activity, and unknown factors seem involved.
+
+--- Records: case-insensitive ---
+Hawkins has a history of electrical anomalies. Records suggest a connection between the Upside Down and electromagnetic fields.
+
+--- Records: no match (fallback) ---
+Records don't contain specific information about 'demogorgons', but they note that many unexplained events have occurred in Hawkins over the years.
+
+--- Spell: level='low' -> 1 spell(s) ---
+Play 'Running Up That Hill' backwards at the exact location of the issue. The temporal resonance could fix: the portal opens randomly
+
+--- Spell: level='medium' -> 2 spell(s) ---
+Create a salt circle and place a compass in the center. The magnetic anomalies might help stabilize: the portal opens randomly
+Try chanting 'Becma Becma Becma' three times while holding a Walkman. This might recalibrate the interdimensional frequencies related to: the portal opens randomly
+
+--- Spell: level='high' -> 3 spell(s) ---
+Gather three items: a lighter, a compass, and something personal. Arrange them in a triangle while thinking about: the portal opens randomly. The emotional connection might help.
+Play 'Running Up That Hill' backwards at the exact location of the issue. The temporal resonance could fix: the portal opens randomly
+Create a salt circle and place a compass in the center. The magnetic anomalies might help stabilize: the portal opens randomly
+
+--- Spell: level=' HIGH ' -> 3 spell(s) ---
+Gather three items: a lighter, a compass, and something personal. Arrange them in a triangle while thinking about: the portal opens randomly. The emotional connection might help.
+Try chanting 'Becma Becma Becma' three times while holding a Walkman. This might recalibrate the interdimensional frequencies related to: the portal opens randomly
+Create a salt circle and place a compass in the center. The magnetic anomalies might help stabilize: the portal opens randomly
+
+--- Spell: level='extreme' -> 2 spell(s) ---
+Gather three items: a lighter, a compass, and something personal. Arrange them in a triangle while thinking about: the portal opens randomly. The emotional connection might help.
+Create a salt circle and place a compass in the center. The magnetic anomalies might help stabilize: the portal opens randomly
+
+--- Spell: default ---
+Gather three items: a lighter, a compass, and something personal. Arrange them in a triangle while thinking about: flickering lights. The emotional connection might help.
+Create a salt circle and place a compass in the center. The magnetic anomalies might help stabilize: flickering lights
+
+--- Party: match ---
+Lucas: 'Demogorgons are territorial but also opportunistic.' Will: 'They can sense fear and strong emotions. Maybe that's why they act differently sometimes.'
+
+--- Party: no match (fallback) ---
+The party huddles together. Mike: 'This is a tough one.' Dustin: 'We need more information.' Lucas: 'Let's think about what we know.' Will: 'Maybe we should consult other sources?'
+
+=== What the agent sees ===
+- consult_demogorgon: Get the Demogorgon's perspective on a complaint about the Upside Down.
+  args: {'complaint': {'title': 'Complaint', 'type': 'string'}}
+- check_hawkins_records: Search Hawkins historical records for information.
+  args: {'query': {'title': 'Query', 'type': 'string'}}
+- cast_interdimensional_spell: Suggest a creative interdimensional spell to fix a problem.
+  args: {'problem': {'title': 'Problem', 'type': 'string'}, 'creativity_level': {'default': 'medium', 'title': 'Creativity Level', 'type': 'string'}}
+- gather_party_wisdom: Ask the D&D party (Mike, Dustin, Lucas, Will) for their collective wisdom.
+  args: {'question': {'title': 'Question', 'type': 'string'}}
+
+Agent created with 4 tools, recursion_limit=12
+Testing agent with sample complaints...
+
+============================================================
+COMPLAINT: Why do demogorgons sometimes eat people and sometimes don't?
+============================================================
+  1. check_hawkins_records({'query': 'demogorgon behavior'})
+  2. gather_party_wisdom({'question': 'Why do demogorgons eat people sometimes and not other times?'})
+  3. check_hawkins_records({'query': 'demogorgon hunting patterns'})
+  4. gather_party_wisdom({'question': 'What influences demogorgon feeding habits?'})
+  5. check_hawkins_records({'query': 'demogorgon feeding behavior'})
+  6. consult_demogorgon({'complaint': "Why do demogorgons sometimes eat people and sometimes don't?"})
+  7. cast_interdimensional_spell({'problem': 'demogorgon feeding habits', 'creativity_level': 'low'})
+
+RESPONSE:
+**Findings:**  
+1. Hawkins historical records reveal no specific information about demogorgon behavior or feeding patterns, but they hint at many unexplained events in the area.  
+2. The Demogorgon seemed puzzled by the question, suggesting that the understanding of its behavior might require a different perspective—possibly one that transcends three dimensions!
+
+**Becma's verdict:**  
+It seems demogorgons operate on a logic that is not always clear to us mere mortals. Their feeding habits could be influenced by various factors, including their mood, the availability of food, or perhaps even the strange rhythms of the Upside Down itself. Sometimes they feast, and other times they simply wander, perhaps lost in thought—or simply bored with the menu!
+
+**Official fix:**  
+To influence their feeding habits, try playing 'Running Up That Hill' backwards at the location where you've encountered them. The temporal resonance might just coax them to reconsider their dining choices!
+
+
+============================================================
+COMPLAINT: The portal opens on different days—is there a schedule?
+============================================================
+  1. check_hawkins_records({'query': 'portal'})
+  2. gather_party_wisdom({'question': 'Is there a schedule for portal openings?'})
+
+RESPONSE:
+**Findings:**  
+Hawkins records indicate that portals have opened on different dates without a clear schedule. Factors like weather and electromagnetic activity might play a role. The party suggests that portals often open during strong emotional events or disturbances related to the Mind Flayer's activity.
+
+**Becma's verdict:**  
+It seems the portal is a bit like a moody cat—sometimes it just wants to appear when the universe feels right! Whether it’s a stormy day or a surge of teenage emotions, the conditions have to align just so. So, no schedule, just a sprinkle of chaos and a dash of drama!
+
+**Official fix:**  
+You might want to try the spell “Emotionally Charged Portal Dance.” Gather your friends, channel some strong feelings, and dance around a power line. Who knows, it might just coax the portal into being!
+
+
+============================================================
+COMPLAINT: Why can some psychics see the Downside Up and others can't?
+============================================================
+  1. check_hawkins_records({'query': 'psychics'})
+  2. gather_party_wisdom({'question': "Why can some psychics see the Downside Up and others can't?"})
+  3. consult_demogorgon({'complaint': 'psychics seeing the Downside Up'})
+
+RESPONSE:
+**Findings:**  
+Hawkins records indicate that psychic abilities vary widely; some may excel in one area while lacking in others. The party believes that El's powers are tied to her emotions and limited by her energy, which might explain why not all psychics can access the Downside Up.
+
+**Becma's verdict:**  
+It seems that psychic potential is like a buffet—some can feast on the full spread of abilities, while others are stuck with just a single dish. Emotions and energy levels play a crucial role in this interdimensional menu. The Demogorgon, blissfully indifferent, shows that the chaotic nature of the Upside Down doesn't prioritize consistency, even for psychics!
+
+**Official fix:**  
+To enhance psychic perception of the Downside Up, try this spell: "Energy Amplify!" Focus on a recent emotional experience to channel that energy, then recite: "By the power of my feelings, let visions reveal, the unseen realms where chaos can heal!" (creativity level: medium).
+
+
+============================================================
+COMPLAINT: Why do creatures and power lines react so strangely together?
+============================================================
+  1. check_hawkins_records({'query': 'creatures and power lines'})
+  2. gather_party_wisdom({'question': 'Why do creatures react strangely to power lines?'})
+  3. check_hawkins_records({'query': 'electricity'})
+  4. gather_party_wisdom({'question': 'What do we know about electricity and creatures?'})
+  5. cast_interdimensional_spell({'problem': 'creatures and power lines react strangely together', 'creativity_level': 'medium'})
+
+RESPONSE:
+**Findings:**  
+Hawkins records hint at a mysterious link between the Upside Down and electrical phenomena, but no specific details about creatures and power lines were found. The D&D party noted that the Upside Down affects electrical systems, possibly creating strange interactions.
+
+**Becma's verdict:**  
+It seems that creatures in the Upside Down have a complicated relationship with electricity, leading to unexpected reactions with power lines. This could be due to the electromagnetic chaos that the Upside Down generates, causing a feedback loop that affects both creatures and electrical systems.
+
+**Official fix:**  
+To harmonize these chaotic interactions, chant "Becma Becma Becma" three times while holding a Walkman! Meanwhile, create a salt circle and place a compass in the center to help stabilize the magnetic anomalies. Happy experimenting!
+
+
+=== Tool Usage Analysis ===
+Total tool calls: 17
+Average calls per complaint: 4.2
+Most used tool: check_hawkins_records
+Unused tools: none
+
+Calls per tool:
+  consult_demogorgon          ██ 2
+  check_hawkins_records       ███████ 7
+  cast_interdimensional_spell ██ 2
+  gather_party_wisdom         ██████ 6
+
+Tool sequence per complaint:
+  1. Why do demogorgons sometimes eat people and sometimes don't?
+     check_hawkins_records -> gather_party_wisdom -> check_hawkins_records -> gather_party_wisdom -> check_hawkins_records -> consult_demogorgon -> cast_interdimensional_spell
+     first: check_hawkins_records | last: cast_interdimensional_spell
+  2. The portal opens on different days—is there a schedule?
+     check_hawkins_records -> gather_party_wisdom
+     first: check_hawkins_records | last: gather_party_wisdom
+  3. Why can some psychics see the Downside Up and others can't?
+     check_hawkins_records -> gather_party_wisdom -> consult_demogorgon
+     first: check_hawkins_records | last: consult_demogorgon
+  4. Why do creatures and power lines react so strangely together?
+     check_hawkins_records -> gather_party_wisdom -> check_hawkins_records -> gather_party_wisdom -> cast_interdimensional_spell
+     first: check_hawkins_records | last: cast_interdimensional_spell
+
+Every complaint used the same order: False
