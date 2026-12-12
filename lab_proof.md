@@ -15,6 +15,8 @@ Lab 1 of the NormalObjects project. A LangChain agent ("Becma's Chaos Mode") ans
 | [run_output_v1_all4.txt](run_output_v1_all4.txt) | Extra test: prompt v1, all 4 complaints, tracker with tool rounds |
 | [run_output_v2_all4.txt](run_output_v2_all4.txt) | Extra test: prompt v2, all 4 complaints, tracker with tool rounds |
 
+**Why three run files.** The work happened in order: (1) a first run on complaints 1 and 2, as in the lab template, which is the "one run" evidence below; (2) reading that log showed three issues (spell tool skipped, no real chaining, only 2 complaints tested); (3) I reran the original prompt (v1) on all 4 complaints as a baseline, then a revised prompt (v2) on the same 4 complaints, to test whether the changes addressed the issues. `run_output_v1_all4.txt` and `run_output_v2_all4.txt` are that before/after pair; the comparison is in "Extra test" below.
+
 ## How to run
 
 ```
