@@ -146,7 +146,7 @@ tools = [
     cast_interdimensional_spell,
     gather_party_wisdom,
 ]
-
+# ---------------------------------------------------------------------------
 # %% STEP 2 (test): Call each tool directly, without the agent, to confirm it works.
 # ---------------------------------------------------------------------------
 
@@ -154,32 +154,33 @@ def show(title: str, result: str) -> None:
     """Print a tool result under a short header."""
     print(f"\n--- {title} ---\n{result}")
 
-# 1. consult_demogorgon: random, so run it 3 times to see the variation
-for i in range(3):
-    show(f"Demogorgon #{i+1}", consult_demogorgon.invoke({"complaint": "Why does the portal close?"}))
+if __name__ == "__main__":
+    # 1. consult_demogorgon: random, so run it 3 times to see the variation
+    for i in range(3):
+        show(f"Demogorgon #{i+1}", consult_demogorgon.invoke({"complaint": "Why does the portal close?"}))
 
-# 2. check_hawkins_records: a match, case-insensitivity, and the fallback
-show("Records: match", check_hawkins_records.invoke({"query": "portal"}))
-show("Records: case-insensitive", check_hawkins_records.invoke({"query": "Strange ELECTRICITY in town"}))
-show("Records: no match (fallback)", check_hawkins_records.invoke({"query": "demogorgons"}))
+    # 2. check_hawkins_records: a match, case-insensitivity, and the fallback
+    show("Records: match", check_hawkins_records.invoke({"query": "portal"}))
+    show("Records: case-insensitive", check_hawkins_records.invoke({"query": "Strange ELECTRICITY in town"}))
+    show("Records: no match (fallback)", check_hawkins_records.invoke({"query": "demogorgons"}))
 
-# 3. cast_interdimensional_spell: every level, plus an invalid value
-for level in ["low", "medium", "high", " HIGH ", "extreme"]:
-    result = cast_interdimensional_spell.invoke({"problem": "the portal opens randomly", "creativity_level": level})
-    show(f"Spell: level={level!r} -> {len(result.splitlines())} spell(s)", result)
+    # 3. cast_interdimensional_spell: every level, plus an invalid value
+    for level in ["low", "medium", "high", " HIGH ", "extreme"]:
+        result = cast_interdimensional_spell.invoke({"problem": "the portal opens randomly", "creativity_level": level})
+        show(f"Spell: level={level!r} -> {len(result.splitlines())} spell(s)", result)
 
-# Default value (no creativity_level passed)
-show("Spell: default", cast_interdimensional_spell.invoke({"problem": "flickering lights"}))
+    # Default value (no creativity_level passed)
+    show("Spell: default", cast_interdimensional_spell.invoke({"problem": "flickering lights"}))
 
-# 4. gather_party_wisdom: a match and the fallback
-show("Party: match", gather_party_wisdom.invoke({"question": "Why do monsters act differently?"}))
-show("Party: no match (fallback)", gather_party_wisdom.invoke({"question": "Why is the sky red?"}))
+    # 4. gather_party_wisdom: a match and the fallback
+    show("Party: match", gather_party_wisdom.invoke({"question": "Why do monsters act differently?"}))
+    show("Party: no match (fallback)", gather_party_wisdom.invoke({"question": "Why is the sky red?"}))
 
-# 5. What the agent will see: name + description only, never the code
-print("\n=== What the agent sees ===")
-for t in tools:
-    print(f"- {t.name}: {t.description.splitlines()[0]}")
-    print(f"  args: {t.args}")
+    # 5. What the agent will see: name + description only, never the code
+    print("\n=== What the agent sees ===")
+    for t in tools:
+        print(f"- {t.name}: {t.description.splitlines()[0]}")
+        print(f"  args: {t.args}")
 
 # ---------------------------------------------------------------------------
 # %% STEP 3: Agent with tools
