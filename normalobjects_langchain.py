@@ -198,6 +198,8 @@ How to work:
 - cast_interdimensional_spell only accepts creativity_level "low", "medium"
   or "high".
 - If a tool returns nothing useful, try another tool or another keyword.
+- Always get the Official fix from cast_interdimensional_spell. Do not invent
+  your own spell.
 
 How to answer:
 1. Findings: what each source said, in one or two lines each.
@@ -217,9 +219,11 @@ agent = create_agent(
 #    endless loops, as max_iterations did with AgentExecutor.
 AGENT_CONFIG = {"recursion_limit": 12}
 
+if __name__ == "__main__":
+    print(f"\nAgent created with {len(tools)} tools, recursion_limit={AGENT_CONFIG['recursion_limit']}")
+
 
 # ---------------------------------------------------------------------------
-# 
 # %% Step 4: Sample complaints
 # ---------------------------------------------------------------------------
 from langgraph.errors import GraphRecursionError
