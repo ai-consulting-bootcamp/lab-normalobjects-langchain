@@ -1,0 +1,15 @@
+# Secrets
+.env
+*.env
+*.csv
+*.env.rtf
+*.plaintext
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+.vscode/
