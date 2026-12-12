@@ -281,18 +281,147 @@ if __name__ == "__main__":
 
 
 # ---------------------------------------------------------------------------
-# %% Step 5: Tool usage analysis 
+# %% Step 5: Analyse agent behaviour (reads run_log from Step 4)
 # ---------------------------------------------------------------------------
 
 
+class ToolUsageTracker:
+    """Count tool calls and keep them in call order, for analysis."""
+
+    def __init__(self) -> None:
+        # Start every tool at 0 so tools the agent never picked still show up.
+        self.usage_count: Dict[str, int] = {t.name: 0 for t in tools}
+        self.tool_sequences: List[str] = []
+
+    def track_usage(self, tool_name: str) -> None:
+        """Record one call. Unknown names are ignored so a typo can't add a fake tool."""
+        if tool_name in self.usage_count:
+            self.usage_count[tool_name] += 1
+            self.tool_sequences.append(tool_name)
+
+    def get_statistics(self) -> Dict:
+        """Return totals, per-tool counts, the most used tool, unused tools and the call order."""
+        total = sum(self.usage_count.values())
+        return {
+            "total_tool_calls": total,
+            "tool_counts": self.usage_count,
+            # max() would pick an arbitrary tool when every count is 0, so say None.
+            "most_used": max(self.usage_count, key=self.usage_count.get) if total else None,
+            "unused_tools": [name for name, n in self.usage_count.items() if n == 0],
+            "tool_sequences": self.tool_sequences,
+        }
+
+
+# Feed the tracker from Step 4's log instead of calling the agent again:
+# the analysis then describes exactly the run you saw, and costs no API calls.
+# In the Interactive window each cell only sees what earlier cells created,
+# so fail with a clear message if Step 4 hasn't run in this session.
+if "run_log" not in globals():
+    raise RuntimeError("run_log not found: run the Step 4 cell first, then rerun Step 5.")
+
+tracker = ToolUsageTracker()
+for entry in run_log:
+    tracker.track_usage(entry["tool"])
+
+# Ordered tool sequence per complaint. Start from `complaints` so a complaint
+# with no tool calls still appears (with an empty sequence).
+sequences: Dict[str, List[str]] = {c: [] for c in complaints}
+for entry in run_log:
+    sequences.setdefault(entry["complaint"], []).append(entry["tool"])
+
+
 if __name__ == "__main__":
-    print("Setup OK: imports loaded and LLM initialized ->", llm.model_name)
+    stats = tracker.get_statistics()
+    avg = stats["total_tool_calls"] / len(sequences) if sequences else 0
 
-    # Step 2 check: list the tools. Loop variable is `t`, not `tool`, so it
-    # doesn't overwrite the @tool decorator imported above.
-    print(f"Created {len(tools)} creative tools:")
-    for t in tools:
-        print(f"  - {t.name}: {t.description[:60]}...")
+    print("\n=== Tool Usage Analysis ===")
+    print(f"Total tool calls: {stats['total_tool_calls']}")
+    print(f"Average calls per complaint: {avg:.1f}")
+    print(f"Most used tool: {stats['most_used']}")
+    print(f"Unused tools: {stats['unused_tools'] or 'none'}")
 
-    # Step 3 check: the agent was built with the 4 tools.
-    print(f"Agent created with {len(tools)} tools, recursion_limit={AGENT_CONFIG['recursion_limit']}")
+    print("\nCalls per tool:")
+    width = max(len(name) for name in stats["tool_counts"])
+    for name, n in stats["tool_counts"].items():
+        print(f"  {name:<{width}} {'█' * n} {n}")
+
+    print("\nTool sequence per complaint:")
+    for i, (complaint, seq) in enumerate(sequences.items(), 1):
+        print(f"  {i}. {complaint}")
+        if seq:
+            print(f"     {' -> '.join(seq)}")
+            print(f"     first: {seq[0]} | last: {seq[-1]}")
+        else:
+            print("     (no tools used)")
+
+    # Free-form agents pick the order themselves, so this is usually False.
+    # It's the key contrast with the fixed workflow in Lab 2 (LangGraph).
+    same_order = len({tuple(seq) for seq in sequences.values()}) == 1
+    print(f"\nEvery complaint used the same order: {same_order}")
+
+
+# ---------------------------------------------------------------------------
+# %% Step 5 (visual): the same analysis as charts, saved for lab_proof.md
+# ---------------------------------------------------------------------------
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
+
+names = [t.name for t in tools]
+short = [n.split("_")[-1] for n in names]  # records, wisdom, demogorgon, spell
+# Fixed colours: each tool keeps the same colour in every chart.
+COLORS = dict(zip(names, ["#257de0", "#f47230", "#00b894", "#f2a600"]))
+
+if __name__ == "__main__":
+    fig, (ax1, ax2, ax3) = plt.subplots(
+        1, 3, figsize=(16, 4.8), gridspec_kw={"width_ratios": [1, 1.6, 1]}
+    )
+
+    # 1. Which tools were used, and how often
+    counts = [tracker.usage_count[n] for n in names]
+    ax1.barh(short, counts, color=[COLORS[n] for n in names])
+    for i, c in enumerate(counts):
+        ax1.text(c + 0.1, i, str(c), va="center")
+    ax1.invert_yaxis()
+    ax1.spines[["top", "right"]].set_visible(False)
+    ax1.set_title("Calls per tool")
+
+    # 2. Order of calls: one row per complaint, one cell per step
+    seqs = list(sequences.values())
+    max_len = max((len(s) for s in seqs), default=1)
+    for row, seq in enumerate(seqs):
+        for step, name in enumerate(seq):
+            ax2.add_patch(plt.Rectangle((step, row), 0.95, 0.9, color=COLORS[name]))
+            ax2.text(step + 0.47, row + 0.45, name.split("_")[-1],
+                     ha="center", va="center", fontsize=8)
+    ax2.set_xlim(0, max_len)
+    ax2.set_ylim(len(seqs), 0)
+    ax2.set_xticks([i + 0.47 for i in range(max_len)], [f"step {i+1}" for i in range(max_len)])
+    ax2.set_yticks([i + 0.45 for i in range(len(seqs))], [f"C{i+1}" for i in range(len(seqs))])
+    ax2.tick_params(length=0)
+    ax2.spines[:].set_visible(False)
+    ax2.set_title("Tool order per complaint")
+    ax2.legend(handles=[Patch(color=COLORS[n], label=n) for n in names],
+               loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2,
+               frameon=False, fontsize=8)
+
+    # 3. Chaining: how often tool A was directly followed by tool B
+    idx = {n: i for i, n in enumerate(names)}
+    matrix = [[0] * len(names) for _ in names]
+    for seq in seqs:
+        for a, b in zip(seq, seq[1:]):
+            matrix[idx[a]][idx[b]] += 1
+    top = max(max(r) for r in matrix) or 1
+    ax3.imshow(matrix, cmap="Blues", vmin=0)
+    ax3.set_xticks(range(len(names)), short, rotation=30)
+    ax3.set_yticks(range(len(names)), short)
+    for i, r in enumerate(matrix):
+        for j, v in enumerate(r):
+            ax3.text(j, i, v, ha="center", va="center",
+                     color="white" if v > top / 2 else "black")
+    ax3.set_xlabel("next tool")
+    ax3.set_ylabel("tool")
+    ax3.set_title("Tool → next tool")
+
+    fig.tight_layout()
+    fig.savefig("step5_analysis.png", dpi=150)
+    plt.show()
