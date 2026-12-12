@@ -1,0 +1,24 @@
+What is your strange complaint? 
+--- Tools actually used ---
+
+check_hawkins_records:
+Portals seem connected to electromagnetic disturbances.
+
+gather_party_wisdom:
+Mike: Check for electromagnetic disturbances.
+
+--- Tool usage summary ---
+Sequence: check_hawkins_records → gather_party_wisdom
+Counts: {'check_hawkins_records': 1, 'gather_party_wisdom': 1}
+Total calls: 2
+
+--- Final answer ---
+**Hawkins records:** “Portals seem connected to electromagnetic disturbances.”
+
+**The party recommends:** “Mike: Check for electromagnetic disturbances.”
+
+**Practical suggestion:** If the flickering comes with sparks, burning smells, or hot outlets, keep clear and contact an electrician; don’t investigate wiring near an active portal.
+
+**Today’s fictional Amsterdam forecast:** Drizzle, brisk canal breezes, and a 40% chance of interdimensional static.
+
+**Complaint joke:** Your kitchen lights aren’t flickering—they’re just trying to portal out of doing the dishes.
