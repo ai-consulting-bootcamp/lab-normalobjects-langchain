@@ -17,6 +17,7 @@ The project includes both a command-line implementation and a Streamlit interfac
 | `.vscode/settings.json` | Configures VS Code to use the `AC_PT_OCT` Python environment. |
 | `output/01_complaint_run.png` | Screenshot of a successful complaint investigation. |
 | `output/02_memory_followup.png` | Screenshot showing a memory-aware follow-up complaint. |
+| `output/complaint_handler_mind_map_v2.png` | Mind map of the complaint handler's architecture and project structure. |
 | `requirements.txt` | Project dependency list for the `AC_PT_OCT` environment. |
 | `.gitignore` | Excludes local environment files such as `.env`. |
 
@@ -68,6 +69,8 @@ The extended project uses LangGraph's `InMemorySaver` for conversation persisten
 | Structured LangGraph workflow | Predictable steps, branching, and validation | Less flexible for unexpected or imaginative requests |
 
 For this lab's creative complaint domain, the freeform approach is the better fit. A structured workflow would be preferable for repeatable business processes, safety-sensitive decisions, or tasks requiring a guaranteed sequence.
+
+The overall architecture and project structure are summarized in the [complaint-handler mind map](output/complaint_handler_mind_map_v2.png).
 
 ## Available tools
 
