@@ -1,0 +1,7 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python-generated cache files
+__pycache__/
