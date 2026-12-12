@@ -231,6 +231,7 @@ The following checks were completed:
 - The application requires a live OpenAI API key.
 - There is no automated test suite yet.
 - Dependency names are listed in `requirements.txt`; versions are not pinned yet.
+- The **Clear History & Reset Stats** button clears displayed history and tracker statistics, but not the agent's `InMemorySaver` memory, so follow-ups with the same session ID can still reference earlier complaints.
 
 ## Possible future improvements
 
