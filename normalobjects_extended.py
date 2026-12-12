@@ -18,6 +18,8 @@ load_dotenv()
 if not os.getenv("OPENAI_API_KEY"):
     raise ValueError("OPENAI_API_KEY not found in environment variables.")
 
+# Keep the main agent creative while using a lower-temperature helper for
+# concise semantic summaries inside the government-files tool.
 llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.7)
 tool_helper_llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.3)
 
@@ -179,6 +181,8 @@ class ToolUsageTracker(BaseCallbackHandler):
         }
 
 
+# LangGraph stores messages by thread ID. The investigation remains freeform;
+# this checkpointer only provides conversation memory between related requests.
 checkpointer = InMemorySaver()
 tracker = ToolUsageTracker(tools)
 
@@ -189,6 +193,8 @@ system_prompt = (
     "an entertaining, imaginative resolution."
 )
 
+# The model decides which registered tools to call and in what order. This is
+# deliberately not a fixed workflow because the lab focuses on creative routing.
 agent = create_agent(
     model=llm,
     tools=tools,

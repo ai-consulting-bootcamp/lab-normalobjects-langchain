@@ -54,6 +54,21 @@ The configured model is `gpt-4o-mini` with a temperature of `0.7`. The governmen
 8. A thread ID allows follow-up complaints to reference earlier complaints.
 9. `ToolUsageTracker` records tool calls, sequences, elapsed time, and cumulative statistics.
 
+## Freeform agent versus structured workflow
+
+This lab uses a freeform LangChain agent. The model decides which tools are relevant, how many tools to call, and what order to use. That flexibility is appropriate for open-ended fictional complaints where there may be several useful interpretations or creative solutions.
+
+A structured LangGraph workflow would define explicit nodes, transitions, and conditions. For example, every complaint could be routed through records, then party advice, then a final resolution step. This would make the process more predictable and easier to validate, but less exploratory.
+
+The extended project uses LangGraph's `InMemorySaver` for conversation persistence, but the complaint investigation itself remains freeform. This demonstrates the difference between using LangGraph for state management and using LangGraph to enforce a strict workflow.
+
+| Approach | Strength | Trade-off |
+|---|---|---|
+| Freeform LangChain agent | Flexible tool selection and creative chaining | Tool order and exact responses can vary |
+| Structured LangGraph workflow | Predictable steps, branching, and validation | Less flexible for unexpected or imaginative requests |
+
+For this lab's creative complaint domain, the freeform approach is the better fit. A structured workflow would be preferable for repeatable business processes, safety-sensitive decisions, or tasks requiring a guaranteed sequence.
+
 ## Available tools
 
 ### `consult_demogorgon(complaint)`
@@ -128,6 +143,44 @@ python normalobjects_langchain.py
 The CLI processes two sample complaints by default. The extended module processes three sample complaints when run directly, including a memory-related follow-up.
 
 ## Evidence of successful execution
+
+### Reproducible evidence block
+
+**Input complaint**
+
+```text
+A demogorgon knocked over my garden wall and left glowing slime near the alley—what do Hawkins records say about it?
+```
+
+**Observed tool sequence**
+
+```text
+check_hawkins_records
+```
+
+**Final output**
+
+```text
+It seems our Hawkins historical records are a bit vague on the specifics of your glowing slime incident. They do mention, however, that the area has seen its fair share of unexplained events, likely due to the occasional demogorgon escapade.
+
+Given this context, it sounds like your garden wall was simply in the wrong place at the wrong time. Would you like me to consult the Demogorgon for its perspective on this wall-crashing event?
+```
+
+**Evidence**
+
+The complete interaction, response, tool count, and timing are captured in [`output/01_complaint_run.png`](output/01_complaint_run.png).
+
+### Observed failure and limitation
+
+During testing, a complaint containing the word `demogorgons` did not match the `monsters` record in `check_hawkins_records`. The tool uses simple case-insensitive substring checks, so related words and synonyms are not automatically recognized.
+
+The observed effect was a generic fallback response instead of the more specific monster record. The application continued normally and the agent could call other tools, so this was a graceful limitation rather than a crash.
+
+A future improvement would be to normalize terms such as `demogorgon`, `demogorgons`, and `monsters`, or replace the keyword lookup with semantic retrieval.
+
+### Reusable rule for the next lab
+
+> When evaluating an agent, record the exact input, tool sequence, final output, and one limitation so the behavior can be reproduced and explained.
 
 ### Streamlit complaint run
 

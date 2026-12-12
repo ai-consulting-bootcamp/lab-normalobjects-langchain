@@ -19,6 +19,8 @@ if not os.getenv("OPENAI_API_KEY"):
         "Please create a .env file with your API key."
     )
 
+# The higher temperature supports the playful, exploratory responses expected
+# from the creative complaint handler.
 llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.7)
 
 
@@ -111,6 +113,7 @@ def gather_party_wisdom(question: str) -> str:
     )
 
 
+# Register all tools together so the agent can choose and chain them freely.
 tools = [
     consult_demogorgon,
     check_hawkins_records,
@@ -159,6 +162,8 @@ system_prompt = (
     "Combine findings into an entertaining, imaginative resolution."
 )
 
+# Unlike a fixed workflow, the agent chooses the useful tools and their order
+# for each complaint.
 agent = create_agent(
     model=llm,
     tools=tools,
